@@ -51,7 +51,9 @@ from arxiv_curator.tracing import configure_tracing
 # COMMAND ----------
 
 dbutils.widgets.text("env", "dev")
+dbutils.widgets.text("git_sha", "unknown")  # no git inside a job: pass `git rev-parse --short HEAD`
 env = dbutils.widgets.get("env")
+os.environ["GIT_SHA"] = dbutils.widgets.get("git_sha")
 cfg = load_config("project_config.yml", env)
 w = WorkspaceClient()
 

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import os
 import subprocess
+from pathlib import Path
 
 import mlflow
 
@@ -28,6 +29,10 @@ def configure_tracing(config: ProjectConfig, env: str = "dev") -> str:
 
 
 def _read_version() -> str:
+    """Version of the sources being run: version.txt of the repo, else the installed package metadata."""
+    version_file = Path(__file__).resolve().parents[2] / "version.txt"
+    if version_file.exists():
+        return version_file.read_text().strip()
     try:
         from importlib.metadata import version
 

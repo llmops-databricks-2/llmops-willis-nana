@@ -5,7 +5,7 @@ run d'évaluation `4dfd9c61…`, agent `0.0.2`, git `85af558`).
 
 ## Symptôme
 La question « Quel est le principal problème du prospect ? » renvoie `""`. Le juge répond « the answer is empty ».
-Même résultat sur 3 des 6 cas du premier run (principal problème, numéro de téléphone, et un cas partiel sur le budget).
+Même résultat sur 2 des 6 cas du premier run (principal problème, numéro de téléphone).
 
 ## Ce que montre la trace
 ```
@@ -37,4 +37,4 @@ vide). Rien dans le code ne distinguait « réponse » de « message vide ».
 - `data/eval_dataset.jsonl`, cas `regression_empty_answer`, et scorer `non_empty_answer` dans `evaluation.py`.
 
 ## Résultat
-`non_empty_answer` : 4/7 → 7/7 sur le dataset. Voir le tableau des runs dans la PR.
+Réponses vides : 2/6 dans le run initial → 0/7 après correctif (`non_empty_answer` = 1.0). Voir le tableau des runs dans la PR.

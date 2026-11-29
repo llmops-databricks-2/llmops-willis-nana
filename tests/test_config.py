@@ -15,4 +15,4 @@ def test_project_config_loads_for_dev() -> None:
     cfg = ProjectConfig.from_yaml(str(PROJECT_CONFIG), "dev")
 
     assert cfg.full_volume_path == "llmops_dev.willis_nana.sales_calls"
-    assert cfg.warehouse_id == "1c906a09ff40c838"
+    assert cfg.warehouse_id == "af659090ca671c00"

@@ -1,13 +1,15 @@
 # Databricks notebook source
 # /// script
 # [tool.databricks.environment]
-# environment_version = "5"
+# base_environment = "databricks_ml_v6"
+# environment_version = "6"
 # dependencies = [
 #   "/Workspace/Users/willis.nana@gmail.com/artifacts/arxiv_curator-0.0.2-py3-none-any.whl",
 # ]
 # ///
-"""Tracing and evaluation of the call agent."""
-
+# MAGIC %md
+# MAGIC """Tracing and evaluation of the call agent."""
+# MAGIC
 # MAGIC %md
 # MAGIC # 7. Trace, evaluate and explain
 # MAGIC 1. **Trace**: destination = MLflow experiment, spans per step, version/session metadata.
@@ -26,7 +28,12 @@ dbutils.library.restartPython()  # noqa: F821
 
 # COMMAND ----------
 
+# DBTITLE 1,Imports
+import os
+import sys
 import uuid
+
+sys.path.insert(0, os.path.abspath("../src"))  # installed wheel predates evaluation.py / tracing.py
 
 import mlflow
 import nest_asyncio
@@ -82,5 +89,5 @@ print("session :", trace.info.trace_metadata.get("mlflow.trace.session"))
 
 # COMMAND ----------
 
-results = evaluate_agent(agent, "data/eval_dataset.jsonl")
+results = evaluate_agent(agent, "../data/eval_dataset.jsonl")  # the notebook runs from notebooks/
 print(results.metrics)

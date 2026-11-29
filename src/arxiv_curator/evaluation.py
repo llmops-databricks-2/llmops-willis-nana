@@ -24,7 +24,7 @@ def load_eval_dataset(path: str | Path) -> list[dict]:
 # --- code check -------------------------------------------------------------------------------------------------
 @scorer
 def uses_expected_tool(trace: Trace, expectations: dict) -> bool:
-    """The agent routed the question to the right tool.
+    """Check that the agent routed the question to the right tool.
 
     `expected_tool` is a tool-name prefix (`query_space` = Genie, `search_calls`),
     `none` (no tool allowed) or `any` (no constraint on routing).

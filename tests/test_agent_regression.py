@@ -21,18 +21,26 @@ def _tool_call() -> SimpleNamespace:
     return SimpleNamespace(
         id="call_1",
         function=function,
-        dump={"id": "call_1", "type": "function", "function": {"name": "search_calls", "arguments": function.arguments}},
+        dump={
+            "id": "call_1",
+            "type": "function",
+            "function": {"name": "search_calls", "arguments": function.arguments},
+        },
     )
 
 
 class FakeMemory:
+    """In-memory stand-in for LakebaseMemory."""
+
     def __init__(self) -> None:
         self.saved: list = []
 
     def load_messages(self, session_id: str, limit: int) -> list:
+        """Return an empty history."""
         return []
 
     def save_messages(self, session_id: str, messages: list) -> None:
+        """Record what the agent saves."""
         self.saved.append(messages)
 
 
@@ -70,6 +78,7 @@ def test_empty_message_after_tool_is_retried_not_returned() -> None:
 
 
 def test_never_saves_a_failed_turn() -> None:
+    """A turn that ends on the step-limit fallback must not reach the session history."""
     memory = FakeMemory()
     agent, _ = _agent([_message("")] * 3, memory, max_steps=3)
 

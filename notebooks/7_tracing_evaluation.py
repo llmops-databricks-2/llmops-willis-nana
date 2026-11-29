@@ -7,9 +7,8 @@
 #   "/Workspace/Users/willis.nana@gmail.com/artifacts/arxiv_curator-0.0.2-py3-none-any.whl",
 # ]
 # ///
-# MAGIC %md
-# MAGIC """Tracing and evaluation of the call agent."""
-# MAGIC
+"""Tracing and evaluation of the call agent."""
+
 # MAGIC %md
 # MAGIC # 7. Trace, evaluate and explain
 # MAGIC 1. **Trace**: destination = MLflow experiment, spans per step, version/session metadata.

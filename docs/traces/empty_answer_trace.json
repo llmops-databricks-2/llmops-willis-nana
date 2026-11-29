@@ -1,0 +1,70 @@
+{
+  "note": "Trace assainie: aucun contenu de transcript, aucun nom de personne, aucun identifiant de workspace.",
+  "trace_id": "tr-317b14cac3637510282f0e8c82572990",
+  "tags": {
+    "agent_version": "0.0.2",
+    "llm_endpoint": "course_ops.gateway.chat",
+    "environment": "dev",
+    "git_sha": "85af558"
+  },
+  "request": {
+    "question": "Quel est le principal problème du prospect ?"
+  },
+  "response": "\"\"",
+  "spans": [
+    {
+      "name": "call_agent",
+      "type": "AGENT",
+      "duration_ms": 6896
+    },
+    {
+      "name": "memory_load",
+      "type": "RETRIEVER",
+      "duration_ms": 324
+    },
+    {
+      "name": "llm_call",
+      "type": "LLM",
+      "duration_ms": 1658,
+      "output": {
+        "content": "",
+        "tool_calls": [
+          "search_calls(…)"
+        ],
+        "reasoning_content": "\"The user asks in French: \\\"Quel est le principal problème du prospect ?\\\" i.e., \\\"What is the main problem of the prospect?\\\" We need to find from call transcr…[tronqué]"
+      }
+    },
+    {
+      "name": "Completions",
+      "type": "CHAT_MODEL",
+      "duration_ms": 1657
+    },
+    {
+      "name": "search_calls",
+      "type": "TOOL",
+      "duration_ms": 3736,
+      "inputs": "{\"arguments\": \"{\\n  \\\"query\\\": \\\"problème principal du prospect\\\",\\n  \\\"num_results\\\": 5,\\n  \\\"year\\\": 2026\\n}\"}",
+      "output": "[extraits de transcript, contenu masqué]"
+    },
+    {
+      "name": "llm_call",
+      "type": "LLM",
+      "duration_ms": 741,
+      "output": {
+        "content": "",
+        "tool_calls": null,
+        "reasoning_content": "\"The results are not about problem. The search didn't find. Maybe need query \\\"problème\\\" and \\\"pain\\\". Let's search more broadly.{\\n  \\\"query\\\": \\\"pain du pros…[tronqué]"
+      }
+    },
+    {
+      "name": "Completions",
+      "type": "CHAT_MODEL",
+      "duration_ms": 738
+    },
+    {
+      "name": "memory_save",
+      "type": "CHAIN",
+      "duration_ms": 434
+    }
+  ]
+}
